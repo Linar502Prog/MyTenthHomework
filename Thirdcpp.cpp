@@ -1,0 +1,54 @@
+#include<iostream>
+#include<Windows.h>
+
+int** create_two_dim_array(int rows, int cols) {
+	int** arr = new int* [rows];
+	for (size_t i = 0; i < rows; i++) {
+		arr[i] = new int[cols];
+	}
+	return arr;
+}
+
+void fill_two_dim_array(int** arr,int rows, int cols){
+	for (size_t i = 0; i < rows; i++) {
+		for (size_t j = 0; j < cols; j++) {
+			arr[i][j] = (i+1) * (j+1);
+		}
+	}
+}
+
+void print_two_dim_array(int** arr,int rows, int cols) {
+	for (size_t i = 0; i < rows; i++) {
+		for (size_t j = 0; j < cols; j++) {
+			if (arr[i][j] < 10) {
+				std::cout << arr[i][j] << "  ";
+			}
+			else { std::cout << arr[i][j] << " "; }
+		}
+		std::cout << std::endl;
+	}
+}
+
+void delete_two_din_array(int**arr,int rows,int cols) {
+	for (size_t i = 0; i < rows; i++) {
+		delete[] arr[i];
+	}
+	delete[] arr;
+}
+
+int main() {
+	SetConsoleOutputCP(1251);
+	SetConsoleCP(1251);
+	int rows, cols;
+	std::cout << "Введите количество строк: ";
+	std::cin >> rows;
+	std::cout << "Введите количество столбцов: ";
+	std::cin >> cols;
+	std::cout << "Таблица умножения: " << std::endl;
+	int** arr=create_two_dim_array(rows, cols);
+	fill_two_dim_array(arr, rows, cols);
+	print_two_dim_array(arr,rows,cols);
+	delete_two_din_array(arr, rows, cols);
+
+	return EXIT_SUCCESS;
+}
