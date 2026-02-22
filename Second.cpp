@@ -10,7 +10,7 @@ int main() {
     std::cout << "Ââåäèòå ðàçìåð ìàññèâà: ";
     std::cin >> size;
     std::cout << "Ìàññèâ: ";
-    doubla* arr=create_array(size);
+    double* arr=create_array(size);
     for (size_t i = 0; i < size; i++) {
         std::cout << arr[i] << " ";
     }
@@ -20,3 +20,4 @@ int main() {
     return EXIT_SUCCESS;
 
 }
+
