@@ -1,7 +1,7 @@
 #include <iostream>
 
 double* create_array(int size) {
-    double* arr = new double[size] (0);
+    double* arr = new double[size] ();
     return arr;
 }
 int main() {
@@ -20,4 +20,5 @@ int main() {
     return EXIT_SUCCESS;
 
 }
+
 
